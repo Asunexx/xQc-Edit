@@ -1,0 +1,9 @@
+# Yalniz kurgu kodu yuklenir; klipler, sesler ve videolar disarida kalir
+*
+!*/
+!.gitignore
+!*.py
+!*.sh
+!README.md
+!/kurgu/sozler.json
+__pycache__/

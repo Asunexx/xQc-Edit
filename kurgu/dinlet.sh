@@ -1,0 +1,4 @@
+# bash dinlet.sh <klasor>: karisimi iki parcaya bolup Astra'ya dinletir
+S="$1"; for r in "k1 0 20.3" "k2 19.8 20.6"; do set -- $r; mkdir -p "$S/$1"; rm -f "$S/$1"/*; ffmpeg -v error -y -ss $2 -t $3 -i mix.wav -b:a 256k "$S/$1/part.mp3"
+(cd "$S/$1"; timeout 108 codex exec --skip-git-repo-check --sandbox read-only -c model_reasoning_effort=low -C "$(cygpath -w "$S/$1")" "Listen to part.mp3, an edit soundtrack (fast streamer + deep narrator + music). As a critical mix engineer list concrete remaining defects with part-relative times, each rated minor/moderate/severe: voice distortion, echo muddying lines, volume jumps/pumping, hollow/phasey music, garbled leftover background speech under the music, cut words, clicks. Say explicitly if a category is clean. Max 9 lines, don't guess." < /dev/null > a.txt 2>/dev/null) & done; wait
+for k in k1 k2; do echo "== $k"; cat "$S/$k/a.txt"; done
